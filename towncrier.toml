@@ -1,5 +1,5 @@
 [tool.towncrier]
-name = "depcheck"
+name = "rrr"
 directory = "./docs/newsfragments"
 filename = "./NEWS.md"
 start_string = "<!-- towncrier release notes start -->\n"
