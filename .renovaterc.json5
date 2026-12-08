@@ -30,7 +30,7 @@
         }
     },
 	"rangeStrategy": "update-lockfile",
-	"branchConcurrentLimit": 1,
+	"branchConcurrentLimit": 15,
 	"commitMessagePrefix": "cargo: ",
     "automerge": false,
 	"separateMajorMinor": true,
