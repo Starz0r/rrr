@@ -1,6 +1,7 @@
 {
   "platform": "github",
   "repositories": ["Starz0r/rrr"],
+  "dependencyDashboard": false,
   "onboarding": false,
   "persistRepoData": true
 }
