@@ -1,7 +1,6 @@
 {
   "platform": "github",
+  "repositories": ["Starz0r/rrr"],
   "onboarding": false,
-  "autodiscover": true,
-  "autodiscoverFilter": ["**/.*"],
   "persistRepoData": true
 }

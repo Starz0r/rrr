@@ -31,11 +31,18 @@ jobs:
         with:
           renovate-image: ghcr.io/starz0r/renovate-red
           renovate-version: v45.20.1-0
-          configurationFile: .renovaterc.json5
+          configurationFile: .github/workflows/renovate.config.json
           token: ${{ steps.get-app-token.outputs.token }}
-          env-variables: RENOVATE_GITHUB_APP_ID,RENOVATE_GITHUB_APP_CLIENT_ID,RENOVATE_GITHUB_APP_PRIVATE_KEY,RENOVATE_GITHUB_APP_SLUG
+          repositories: ${{ github.repository }}
+          additional-env-list: |
+            RENOVATE_GITHUB_APP_ID
+            RENOVATE_GITHUB_APP_CLIENT_ID
+            RENOVATE_GITHUB_APP_PRIVATE_KEY
+            RENOVATE_GITHUB_APP_SLUG
+            RENOVATE_REPOSITORIES
         env:
             RENOVATE_GITHUB_APP_ID: ${{ secrets.RENOVATE_GITHUB_APP_ID }}
             RENOVATE_GITHUB_APP_CLIENT_ID: ${{ secrets.RENOVATE_GITHUB_APP_CLIENT_ID }}
             RENOVATE_GITHUB_APP_PRIVATE_KEY: ${{ secrets.RENOVATE_GITHUB_APP_PRIVATE_KEY }}
             RENOVATE_GITHUB_APP_SLUG: ${{ secrets.RENOVATE_GITHUB_APP_SLUG }}
+            RENOVATE_REPOSITORIES: '["Starz0r/rrr"]'
