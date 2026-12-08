@@ -31,7 +31,7 @@ jobs:
         with:
           renovate-image: ghcr.io/starz0r/renovate-red
           renovate-version: v45.20.1-0
-          configurationFile: /.github/workflows/renovate.config.json
+          configurationFile: .github/workflows/renovate.config.json
           token: ${{ steps.get-app-token.outputs.token }}
           env-variables: RENOVATE_GITHUB_APP_ID,RENOVATE_GITHUB_APP_CLIENT_ID,RENOVATE_GITHUB_APP_PRIVATE_KEY,RENOVATE_GITHUB_APP_SLUG
         env:
