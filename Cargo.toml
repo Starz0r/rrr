@@ -11,7 +11,7 @@ resolver = "1"
 
 [dependencies]
 trash = "=2.0.4"
-anyhow = "=1.0.66"
+anyhow = "=1.0.67"
 clap = { version = "=4.0.29", features = ["derive"] }
 chrono = "=0.4.9"
 
