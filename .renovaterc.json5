@@ -5,12 +5,6 @@
         "enabled": true,
         "minimumReleaseAge": "14 days"
     },
-	"bumpVersions": [
-		{
-			"name": "Always bump by patch, then minor, first.",
-			"bumpType": "{{#if isPatch}}patch{{else}}{{#if isMinor}}minor{{else}}major{{/if}}{{/if}}"
-		}
-	],
     "vulnerabilityAlerts": {
         "enabled": true,
         "groupName": null,
@@ -44,6 +38,8 @@
 	"separateMultipleMajor": true,
     "separateMinorPatch": true,
 	"separateMultipleMinor": true,
+	"preferLesserMinor": true,
+	"preferLesserPatch": true,
     "prConcurrentLimit": 15,
     "prHourlyLimit": 5
 }

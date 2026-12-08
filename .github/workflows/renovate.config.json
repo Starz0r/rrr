@@ -1,0 +1,7 @@
+{
+  "platform": "github",
+  "onboarding": false,
+  "autodiscover": true,
+  "autodiscoverFilter": ["**/.*"],
+  "persistRepoData": true
+}

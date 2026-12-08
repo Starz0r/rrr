@@ -1,0 +1,41 @@
+name: Renovate
+on:
+  push:
+    branches: [master]
+  workflow_dispatch: {}
+  schedule:
+    - cron: '0 3 * * *'
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  renovate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - id: get-app-token
+        uses: actions/create-github-app-token@v2.2.2
+        with:
+          app-id: ${{ secrets.RENOVATE_GITHUB_APP_ID }}
+          client-id: ${{ secrets.RENOVATE_GITHUB_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RENOVATE_GITHUB_APP_PRIVATE_KEY }}
+          owner: starz0r
+
+      - uses: renovatebot/github-action@v43.0.20
+        with:
+          renovate-image: ghcr.io/starz0r/renovate-red
+          renovate-version: v45.20.1-0
+          configurationFile: renovate.config.json
+          token: ${{ steps.get-app-token.outputs.token }}
+          env-variables: RENOVATE_GITHUB_APP_ID,RENOVATE_GITHUB_APP_CLIENT_ID,RENOVATE_GITHUB_APP_PRIVATE_KEY,RENOVATE_GITHUB_APP_SLUG
+        env:
+            RENOVATE_GITHUB_APP_ID: ${{ secrets.RENOVATE_GITHUB_APP_ID }}
+            RENOVATE_GITHUB_APP_CLIENT_ID: ${{ secrets.RENOVATE_GITHUB_APP_CLIENT_ID }}
+            RENOVATE_GITHUB_APP_PRIVATE_KEY: ${{ secrets.RENOVATE_GITHUB_APP_PRIVATE_KEY }}
+            RENOVATE_GITHUB_APP_SLUG: ${{ secrets.RENOVATE_GITHUB_APP_SLUG }}
