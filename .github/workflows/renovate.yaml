@@ -34,7 +34,6 @@ jobs:
           configurationFile: .renovaterc.json5
           token: ${{ steps.get-app-token.outputs.token }}
           env-variables: RENOVATE_GITHUB_APP_ID,RENOVATE_GITHUB_APP_CLIENT_ID,RENOVATE_GITHUB_APP_PRIVATE_KEY,RENOVATE_GITHUB_APP_SLUG
-          repositories: ${{ github.repository }}
         env:
             RENOVATE_GITHUB_APP_ID: ${{ secrets.RENOVATE_GITHUB_APP_ID }}
             RENOVATE_GITHUB_APP_CLIENT_ID: ${{ secrets.RENOVATE_GITHUB_APP_CLIENT_ID }}
