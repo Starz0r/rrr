@@ -27,7 +27,7 @@ jobs:
           private-key: ${{ secrets.RENOVATE_GITHUB_APP_PRIVATE_KEY }}
           owner: starz0r
 
-      - uses: renovatebot/github-action@v43.0.20
+      - uses: renovatebot/github-action@v44.0.0
         with:
           renovate-image: ghcr.io/starz0r/renovate-red
           renovate-version: v45.20.1-0
