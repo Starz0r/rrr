@@ -13,7 +13,7 @@ resolver = "1"
 trash = "=2.1.0"
 anyhow = "=1.0.67"
 clap = { version = "=4.0.30", features = ["derive"] }
-chrono = "=0.4.10"
+chrono = "=0.4.11"
 
 [profile.release]
 lto = "thin"
